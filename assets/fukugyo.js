@@ -49,7 +49,7 @@
 
     var r = {
       incomeTax: null, // "required" | "not_required" | "optional" | "check"
-      residentTax: null, // "required" | "covered" | "not_required" | "check"
+      residentTax: null, // "required" | "covered" | "covered_if_filed" | "not_required" | "check"
       sideIncome: 0, // 副業の所得(赤字は0。事業所得の赤字は rawSideIncome を参照)
       rawSideIncome: revenue - expenses,
       mustIncludeSmallIncome: false,
