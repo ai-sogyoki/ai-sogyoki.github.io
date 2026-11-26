@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副業の確定申告 必要か診断|20万円以下の住民税申告・税金の概算【令和8年分】</title>
+<meta name="description" content="会社員の副業は確定申告が必要?20万円ルール、給与2か所以上、医療費控除・ふるさと納税で申告する場合、20万円以下でも必要な住民税の申告までまとめて診断。副業の税金の目安も計算できます。登録不要・入力は送信されません。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <h1>副業の確定申告 要否診断+税金の概算</h1>
+  <p class="lead">会社員の副業について、<strong>所得税の確定申告</strong>と<strong>住民税の申告</strong>が必要かどうかを診断し、副業にかかる税金の目安を計算します(令和8年分)。</p>
+
+  <div class="card">
+    <label for="employment">本業の給与の受け方</label>
+    <select id="employment">
+      <option value="one">勤務先は1か所で、年末調整を受けている</option>
+      <option value="two">給与を2か所以上から受けている</option>
+      <option value="noadjust">年末調整を受けていない(年の途中で退職した など)</option>
+      <option value="over20m">給与の年収が2,000万円を超える</option>
+    </select>
+
+    <div id="unadjusted-wrap" hidden>
+      <label for="unadjusted">年末調整されなかった給与の収入(円)</label>
+      <input id="unadjusted" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 120000">
+      <p class="hint">2か所目以降の勤務先の給与(源泉徴収票の「支払金額」)の合計です。</p>
+    </div>
+
+    <label for="sidetype">副業の種類</label>
+    <select id="sidetype">
+      <option value="misc">業務委託・ライティング・アフィリエイトなど(雑所得)</option>
+      <option value="business">事業として行っている(事業所得)</option>
+      <option value="salary">アルバイト・パート(給与)</option>
+      <option value="other">株・FX・暗号資産</option>
+    </select>
+
+    <label for="revenue">副業の収入(年間・円)</label>
+    <input id="revenue" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 300000">
+
+    <div id="expenses-wrap">
+      <label for="expenses">副業の必要経費(年間・円)</label>
+      <input id="expenses" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 50000">
+      <p class="hint">副業のために使った費用(機材・通信費・交通費など)。わからなければ空欄で構いません。</p>
+
+      <label for="withheld">副業の報酬から源泉徴収された税金(円)</label>
+      <input id="withheld" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 10210">
+      <p class="hint">支払調書や明細の「源泉徴収税額」。なければ空欄。</p>
+    </div>
+
+    <label>確定申告で受けたいもの(当てはまるものすべて)</label>
+    <label><input type="checkbox" class="want" style="width:auto"> 医療費控除</label>
+    <label><input type="checkbox" class="want" style="width:auto"> ふるさと納税(6自治体以上に寄付・ワンストップ特例を申請していない)</label>
+    <label><input type="checkbox" class="want" style="width:auto"> 住宅ローン控除(1年目)</label>
+
+    <label for="rate">所得税の税率(わかる場合)</label>
+    <select id="rate">
+      <option value="">わからない(5%〜20%の幅で表示)</option>
+      <option value="5">5%</option>
+      <option value="10">10%</option>
+      <option value="20">20%</option>
+      <option value="23">23%</option>
+      <option value="33">33%</option>
+      <option value="40">40%</option>
+      <option value="45">45%</option>
+    </select>
+    <p class="hint">税率は、課税される所得の金額で決まります(下の「税率の目安」を参照)。</p>
+
+    <div class="result" id="result" hidden>
+      <div>所得税の確定申告</div>
+      <div class="big" id="v-income"></div>
+      <div style="margin-top:12px">住民税の申告</div>
+      <div class="big" id="v-resident" style="font-size:1.3rem"></div>
+      <table id="estimate"></table>
+      <ul id="notes"></ul>
+      <p class="hint">根拠: <span id="sources"></span></p>
+    </div>
+  </div>
+
+  <p class="notice">この診断と税額は<strong>概算</strong>です。所得控除や他の所得の状況によって結果は変わります。最終的な判断は、税務署・お住まいの市区町村・税理士にご確認ください。</p>
+
+  <h2>診断のしかた</h2>
+  <table>
+    <tr><th>条件</th><th>所得税の確定申告</th></tr>
+    <tr><td>給与1か所・年末調整あり で、副業の所得(収入−経費)が20万円を超える</td><td>必要</td></tr>
+    <tr><td>給与2か所以上 で、年末調整されなかった給与+副業の所得が20万円を超える</td><td>必要(例外あり)</td></tr>
+    <tr><td>給与の収入が2,000万円を超える</td><td>必要</td></tr>
+    <tr><td>上のどれにも当たらない</td><td>不要</td></tr>
+    <tr><td>不要だが、医療費控除・ふるさと納税などを受けたい/副業で源泉徴収されている</td><td>してもよい(還付申告)。<strong>20万円以下の副業の所得も含めて</strong>申告する</td></tr>
+  </table>
+  <p>出典: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">国税庁 No.1900</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900_qa.htm">No.1900 Q&amp;A</a></p>
+  <p><strong>住民税</strong>には、所得税のような「20万円以下なら申告不要」のルールはありません。所得税の確定申告をしない場合でも、副業の所得があれば、お住まいの市区町村に住民税の申告が必要です。確定申告をすれば、住民税の申告はあらためて行う必要はありません。</p>
+
+  <h2>計算例</h2>
+  <table>
+    <tr><th>ケース</th><th>確定申告</th><th>所得税の目安</th><th>住民税の目安</th></tr>
+    <tr><td>給与1か所、業務委託の収入30万円・経費5万円、税率10%</td><td>必要</td><td>25,525円</td><td>25,000円</td></tr>
+    <tr><td>給与1か所、業務委託の収入15万円、税率20%</td><td>不要(住民税の申告は必要)</td><td>0円</td><td>15,000円</td></tr>
+    <tr><td>収入10万円(源泉徴収10,210円)、ふるさと納税で確定申告、税率5%</td><td>してもよい</td><td>5,105円(→ 約5,105円の還付)</td><td>10,000円</td></tr>
+    <tr><td>給与2か所(年末調整されなかった給与12万円)+業務委託の所得10万円、税率不明</td><td>必要</td><td>5,105〜20,420円</td><td>10,000円</td></tr>
+  </table>
+  <p class="hint">所得税の目安 = 副業の所得 × 税率 × 1.021(復興特別所得税を含む)。住民税の目安 = 副業の所得 × 10%。いずれも副業の分だけの概算です。</p>
+
+  <h2>税率の目安</h2>
+  <p>所得税の税率は、給与や副業の所得から各種の控除を引いた「課税される所得金額」で決まります(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">国税庁 No.2260</a>)。</p>
+  <table>
+    <tr><th>課税される所得金額</th><th>税率</th></tr>
+    <tr><td>1,000円〜1,949,000円</td><td>5%</td></tr>
+    <tr><td>1,950,000円〜3,299,000円</td><td>10%</td></tr>
+    <tr><td>3,300,000円〜6,949,000円</td><td>20%</td></tr>
+    <tr><td>6,950,000円〜8,999,000円</td><td>23%</td></tr>
+    <tr><td>9,000,000円〜17,999,000円</td><td>33%</td></tr>
+    <tr><td>18,000,000円〜39,999,000円</td><td>40%</td></tr>
+    <tr><td>40,000,000円以上</td><td>45%</td></tr>
+  </table>
+  <p class="hint">会社員なら、年末調整後の源泉徴収票から「給与所得控除後の金額 − 所得控除の額の合計額」で、おおよその課税所得がわかります。令和8年分は基礎控除などが見直されているため、前の年と税率が変わることがあります。</p>
+
+  <h2>よくある質問</h2>
+  <h3>副業が20万円以下なら、何もしなくていい?</h3>
+  <p>所得税の確定申告は不要でも、<strong>住民税の申告は必要</strong>です。また、医療費控除やふるさと納税(ワンストップ特例を使わない場合)で確定申告をするときは、20万円以下の副業の所得も含めて申告する必要があります。</p>
+  <h3>「20万円」は収入?所得?</h3>
+  <p>所得(収入から必要経費を引いた金額)です。収入が25万円でも、経費が5万円以上あれば所得は20万円以下になります。</p>
+  <h3>副業が赤字のときは?</h3>
+  <p>雑所得の赤字は、給与所得と相殺(損益通算)できません(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm">国税庁 No.2250</a>)。事業所得の赤字は損益通算できますが、副業が事業所得に当たるかどうかの判断が必要です。</p>
+  <h3>副業の報酬から源泉徴収されている</h3>
+  <p>源泉徴収された税金は、確定申告をすると、実際の税額との差額が戻ってくる(還付される)ことがあります。手取りから請求額を逆算するなら <a href="/gensen-gyakusan/">源泉徴収 逆算 計算機</a> も使えます。</p>
+</main>
+<footer>
+  <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fukugyo.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var yen = function (n) { return n.toLocaleString("ja-JP") + "円"; };
+  var SOURCES = {
+    NTA1900: ["国税庁 No.1900", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"],
+    NTA1900QA: ["No.1900 Q&A", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900_qa.htm"],
+    NTA2250: ["No.2250 損益通算", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm"],
+    NTA2260: ["No.2260 所得税の税率", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"],
+    CITY: ["お住まいの市区町村の住民税申告の案内", null]
+  };
+  var INCOME = { required: "必要です", not_required: "不要です", optional: "不要ですが、してもよい(還付申告)", check: "この条件は税務署・税理士にご確認ください" };
+  var RESIDENT = { required: "必要です(20万円以下でも)", covered: "確定申告をすれば不要です", covered_if_filed: "確定申告をすれば不要。しない場合は市区町村への申告が必要です", not_required: "不要です", check: "市区町村・税務署にご確認ください" };
+
+  function num(id) {
+    var s = $(id).value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+                       .replace(/[,，、\s円]/g, "");
+    return /^\d+$/.test(s) ? Number(s) : 0;
+  }
+  function row(table, label, value) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("th"); th.textContent = label;
+    var td = document.createElement("td"); td.textContent = value;
+    tr.appendChild(th); tr.appendChild(td); table.appendChild(tr);
+  }
+  function range(values, fmt) {
+    return values.length === 1 ? fmt(values[0]) : fmt(values[0]) + " 〜 " + fmt(values[values.length - 1]);
+  }
+
+  function render() {
+    var employment = $("employment").value, sideType = $("sidetype").value;
+    $("unadjusted-wrap").hidden = employment !== "two";
+    $("expenses-wrap").hidden = sideType === "salary" || sideType === "other";
+    if ($("revenue").value.trim() === "") { $("result").hidden = true; return; }
+
+    var wants = Array.prototype.some.call(document.querySelectorAll(".want"), function (c) { return c.checked; });
+    var r = Fukugyo.diagnose({
+      employment: employment,
+      unadjustedSalary: num("unadjusted"),
+      sideType: sideType,
+      sideRevenue: num("revenue"),
+      sideExpenses: num("expenses"),
+      withheld: num("withheld"),
+      wantsFiling: wants,
+      ratePct: $("rate").value ? Number($("rate").value) : null
+    });
+
+    $("v-income").textContent = INCOME[r.incomeTax];
+    $("v-resident").textContent = RESIDENT[r.residentTax];
+
+    var table = $("estimate");
+    table.textContent = "";
+    if (r.estimate) {
+      var e = r.estimate;
+      row(table, "副業の所得(収入−経費)", yen(r.sideIncome));
+      row(table, "所得税の目安(税率 " + range(e.rates, function (p) { return p + "%"; }) + ")", range(e.incomeTax, yen));
+      row(table, "住民税の目安(10%)", yen(e.residentTax));
+      if (r.incomeTax !== "not_required" && num("withheld") > 0) {
+        row(table, "源泉徴収済みとの差", range(e.balance, function (b) {
+          return b < 0 ? "約" + yen(-b) + "の還付" : b > 0 ? "約" + yen(b) + "の追加納付" : "差額なし";
+        }));
+      }
+    }
+
+    var ul = $("notes");
+    ul.textContent = "";
+    r.notes.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+
+    var src = $("sources");
+    src.textContent = "";
+    r.sources.forEach(function (key, i) {
+      if (i > 0) src.appendChild(document.createTextNode("、"));
+      var s = SOURCES[key];
+      if (s[1]) { var a = document.createElement("a"); a.href = s[1]; a.textContent = s[0]; src.appendChild(a); }
+      else src.appendChild(document.createTextNode(s[0]));
+    });
+    $("result").hidden = false;
+  }
+
+  ["employment", "unadjusted", "sidetype", "revenue", "expenses", "withheld", "rate"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".want"), function (c) { c.addEventListener("change", render); });
+  render();
+})();
+</script>
+</body>
+</html>
