@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイス 2割特例・3割特例・簡易課税 比較計算|個人事業主の消費税シミュレーション</title>
+<meta name="description" content="インボイス登録した個人事業主の消費税を、2割特例(令和8年分まで)・3割特例(令和9・10年分)・簡易課税・本則課税で比較計算。どれが一番安いかがわかります。登録不要・入力は送信されません。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/invoice-tokurei/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <h1>インボイス 2割特例・3割特例・簡易課税 比較計算</h1>
+  <p class="lead">インボイス登録した個人事業主向け。<strong>2割特例は令和8年分で終わり、令和9年分からは3割特例</strong>になります。年分を選ぶと、使える方式と納付税額(概算)を並べて比べられます。</p>
+
+  <div class="card">
+    <label for="year">申告する年分</label>
+    <select id="year">
+      <option value="2026">令和8年分(2026年・2027年3月に申告)</option>
+      <option value="2027">令和9年分(2027年・2028年3月に申告)</option>
+      <option value="2028">令和10年分(2028年・2029年3月に申告)</option>
+    </select>
+
+    <label for="salesStd">課税売上(税抜・10%分・円)</label>
+    <input id="salesStd" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 5000000">
+    <label for="salesRed">課税売上(税抜・8%軽減税率分・円)</label>
+    <input id="salesRed" type="text" inputmode="numeric" autocomplete="off" placeholder="なければ空欄">
+
+    <label for="bizType">簡易課税の事業区分</label>
+    <select id="bizType">
+      <option value="1">第1種 卸売業(みなし仕入率90%)</option>
+      <option value="2">第2種 小売業など(80%)</option>
+      <option value="3">第3種 製造業・建設業など(70%)</option>
+      <option value="4">第4種 飲食店業など(60%)</option>
+      <option value="5" selected>第5種 サービス業・IT・デザイン・ライターなど(50%)</option>
+      <option value="6">第6種 不動産業(40%)</option>
+    </select>
+    <p class="hint">区分の判定は <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm">国税庁 No.6505</a> を確認してください。</p>
+
+    <label for="baseSales">基準期間(2年前)の課税売上高(円)</label>
+    <input id="baseSales" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 5000000(令和9年分なら令和7年の売上)">
+
+    <label><input id="wasExempt" type="checkbox" style="width:auto"> 免税事業者だったが、インボイス登録をきっかけに課税事業者になった</label>
+
+    <label for="purchStd">課税仕入れ・経費(税抜・10%分・円)<span class="hint">本則課税と比べたい場合だけ</span></label>
+    <input id="purchStd" type="text" inputmode="numeric" autocomplete="off" placeholder="空欄なら本則課税は計算しません">
+    <label for="purchRed">課税仕入れ・経費(税抜・8%分・円)</label>
+    <input id="purchRed" type="text" inputmode="numeric" autocomplete="off" placeholder="なければ空欄">
+
+    <div class="result" id="result" hidden>
+      <div id="headline"></div>
+      <table id="table"></table>
+      <ul id="notes" class="hint"></ul>
+    </div>
+    <p class="notice" id="error" hidden></p>
+  </div>
+
+  <p class="notice">結果はすべて概算です。実際の申告では、売上や仕入れの消費税額の計算方法(積上げ計算など)や、他の要件によって金額や使える方式が変わります。最終的な判断は国税庁の情報や税理士にご確認ください。</p>
+
+  <h2>計算のしかた</h2>
+  <table>
+    <tr><th>方式</th><th>納付する消費税(国税)</th><th>使える人</th></tr>
+    <tr><td>2割特例</td><td>売上税額 × 20%</td><td>インボイス登録で課税事業者になった人。個人は令和8年分まで</td></tr>
+    <tr><td>3割特例</td><td>売上税額 × 30%</td><td>上と同じ条件の個人事業者。令和9年分・令和10年分</td></tr>
+    <tr><td>簡易課税</td><td>売上税額 ×(1 − みなし仕入率)</td><td>基準期間の課税売上高5,000万円以下で、届出をした人</td></tr>
+    <tr><td>本則課税</td><td>売上税額 − 仕入税額</td><td>誰でも</td></tr>
+  </table>
+  <p>売上税額は、課税標準額(1,000円未満切捨て)× 7.8%(軽減税率分は6.24%)です。納付する消費税は100円未満を切り捨て、地方消費税はその22/78(100円未満切捨て)として計算しています。</p>
+
+  <h2>計算例</h2>
+  <table>
+    <tr><th>条件</th><th>2割特例</th><th>3割特例</th><th>簡易課税</th><th>本則課税</th></tr>
+    <tr><td>令和8年分・サービス業(第5種)・売上500万円・経費50万円</td><td><strong>100,000円</strong></td><td>対象外</td><td>250,000円</td><td>450,000円</td></tr>
+    <tr><td>令和9年分・同じ条件</td><td>対象外</td><td><strong>150,000円</strong></td><td>250,000円</td><td>450,000円</td></tr>
+    <tr><td>令和9年分・小売業(第2種)・売上300万円</td><td>対象外</td><td>90,000円</td><td><strong>60,000円</strong></td><td>—</td></tr>
+  </table>
+  <p class="hint">金額は消費税と地方消費税の合計。基準期間の課税売上高は1,000万円以下、インボイス登録で課税事業者になった場合。</p>
+  <p>サービス業(第5種)なら3割特例のほうが簡易課税より有利ですが、<strong>小売業(第2種)や卸売業(第1種)のように、みなし仕入率が70%を超える業種では、簡易課税のほうが安くなります</strong>。</p>
+
+  <h2>よくある質問</h2>
+  <h3>2割特例はいつまで使える?</h3>
+  <p>令和5年10月1日から令和8年9月30日までの日を含む課税期間が対象です。個人事業者なら令和8年分(2027年3月に申告)が最後です(<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_2tokurei.htm">国税庁 2割特例</a>)。</p>
+  <h3>3割特例とは?</h3>
+  <p>令和8年度の税制改正で新しくできた、個人事業者向けの経過措置です。令和9年分と令和10年分は、納付税額を売上税額の3割にできます。基準期間の課税売上高が1,000万円以下で、インボイス発行事業者であることなどが要件です(<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm">国税庁 令和8年度税制改正特集</a>)。法人は対象外です。</p>
+  <h3>簡易課税にするには?</h3>
+  <p>原則として、適用を受けたい課税期間の初日の前日までに「消費税簡易課税制度選択届出書」を税務署に提出します。2割特例を使っていた人などには提出期限の特例がある場合があるので、国税庁の案内や税務署で確認してください(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm">No.6505</a>)。</p>
+  <h3>取引先から値下げを求められています</h3>
+  <p>買い手側が免税事業者からの仕入れについて控除できる割合(経過措置)は、令和8年10月から縮小されています。値下げの交渉では、自分がどの方式で申告するといくら納めるのかを、このツールで先に確認しておくと話がしやすくなります。経過措置の詳細は <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm">国税庁の特集ページ</a> を確認してください。</p>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/invoice.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var yen = function (n) { return n.toLocaleString("ja-JP") + "円"; };
+  var NAMES = { niwari: "2割特例", sanwari: "3割特例", kani: "簡易課税", honsoku: "本則課税" };
+  var STATUS = { ok: "使える", conditional: "条件付きで使える", ng: "使えない", check: "要確認", need_input: "入力が必要" };
+  var FIELDS = ["year", "salesStd", "salesRed", "bizType", "baseSales", "wasExempt", "purchStd", "purchRed"];
+
+  // 空欄は ""、数字以外が含まれていれば NaN、それ以外は整数
+  function parseAmount(raw) {
+    var s = raw.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+               .replace(/[,，、\s円]/g, "");
+    if (s === "") return "";
+    if (!/^\d+$/.test(s) || s.length > 12) return NaN;
+    return Number(s);
+  }
+
+  function el(tag, text, className) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (className) e.className = className;
+    return e;
+  }
+
+  function render() {
+    var v = {};
+    var bad = false;
+    ["salesStd", "salesRed", "baseSales", "purchStd", "purchRed"].forEach(function (id) {
+      v[id] = parseAmount($(id).value);
+      if (typeof v[id] === "number" && isNaN(v[id])) bad = true;
+    });
+    $("error").hidden = !bad;
+    if (bad) {
+      $("error").textContent = "金額は0以上の整数で入力してください。";
+      $("result").hidden = true;
+      return;
+    }
+    if (v.salesStd === "" && v.salesRed === "") { $("result").hidden = true; return; }
+
+    var r = Invoice.compare({
+      year: Number($("year").value), salesStd: v.salesStd, salesRed: v.salesRed,
+      bizType: Number($("bizType").value), baseSales: v.baseSales, wasExempt: $("wasExempt").checked,
+      purchStd: v.purchStd, purchRed: v.purchRed
+    });
+
+    var head = $("headline");
+    head.textContent = "";
+    if (r.best.length) {
+      head.appendChild(el("div", "最も有利な方式(概算)"));
+      var top = r.methods[r.best[0]].tax.total;
+      head.appendChild(el("div", r.best.map(function (k) { return NAMES[k]; }).join("・") + " " + yen(top), "big"));
+    } else {
+      head.appendChild(el("div", "比べられる方式がありません。入力や条件を確認してください。"));
+    }
+
+    var table = $("table");
+    table.textContent = "";
+    var hr = el("tr");
+    ["方式", "使えるか", "納付税額(合計)", "内訳"].forEach(function (h) { hr.appendChild(el("th", h)); });
+    table.appendChild(hr);
+    ["niwari", "sanwari", "kani", "honsoku"].forEach(function (k) {
+      var m = r.methods[k];
+      var tr = el("tr");
+      var name = el("td", NAMES[k]);
+      if (r.best.indexOf(k) >= 0) name.appendChild(el("strong", " ★"));
+      tr.appendChild(name);
+      var st = el("td", STATUS[m.status]);
+      st.appendChild(el("div", m.reason, "hint"));
+      tr.appendChild(st);
+      if (m.tax) {
+        tr.appendChild(el("td", m.tax.total < 0 ? "還付 " + yen(-m.tax.total) : yen(m.tax.total)));
+        tr.appendChild(el("td", "国税 " + yen(m.tax.national) + " / 地方 " + yen(m.tax.local), "hint"));
+      } else {
+        tr.appendChild(el("td", "—"));
+        tr.appendChild(el("td", ""));
+      }
+      table.appendChild(tr);
+    });
+
+    var notes = $("notes");
+    notes.textContent = "";
+    notes.appendChild(el("li", "売上税額(国税): " + yen(r.outputTax)));
+    r.notes.forEach(function (n) { notes.appendChild(el("li", n)); });
+    $("result").hidden = false;
+  }
+
+  FIELDS.forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+})();
+</script>
+</body>
+</html>
