@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-sogyoki.github.io/sitemap.xml
+Sitemap: https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/sitemap.xml
