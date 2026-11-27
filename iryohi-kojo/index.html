@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医療費控除 計算機(令和8年分)|セルフメディケーション税制と比較・戻る税金の目安</title>
+<meta name="description" content="令和8年分(2027年に申告)の医療費控除を計算。10万円・総所得金額等の5%の足切り、上限200万円に対応し、セルフメディケーション税制(12,000円超・上限88,000円)とどちらが有利か比較、戻る税金の目安もわかります。登録不要・入力は送信されません。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/iryohi-kojo/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <h1>医療費控除 計算機(令和8年分)</h1>
+  <p class="lead">2026年に支払った医療費で、2027年2〜3月の確定申告に使えます。<strong>通常の医療費控除とセルフメディケーション税制のどちらが有利か</strong>を比べ、税金がいくら戻るかの目安も出します。登録不要。入力した内容はお使いのブラウザの中だけで計算され、どこにも送信されません。</p>
+
+  <div class="card">
+    <label for="medicalPaid">1年間に支払った医療費の合計(円)</label>
+    <input id="medicalPaid" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 250000">
+    <p class="hint">病院・歯科の治療費、処方薬、治療のために買った市販薬、通院の交通費など。どれが対象になるかは <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm">国税庁 No.1122</a> で確認してください。</p>
+
+    <label for="medicalReimbursed">保険金などで補てんされる金額(円)</label>
+    <input id="medicalReimbursed" type="text" inputmode="numeric" autocomplete="off" placeholder="なければ空欄">
+    <p class="hint">生命保険の入院給付金、健康保険の高額療養費・出産育児一時金など。補てん額は、その給付の目的となった医療費から差し引きます。引ききれない金額があっても、他の医療費からは差し引きません(その場合は医療費ごとに計算した合計を入力してください)。</p>
+
+    <label for="totalIncome">総所得金額等(円)</label>
+    <input id="totalIncome" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 4000000(わからなければ空欄)">
+    <p class="hint">会社員で給与のほかに所得がなければ、源泉徴収票の「給与所得控除後の金額」など。空欄なら、足切り額を10万円(総所得金額等200万円以上と仮定)で計算します。</p>
+
+    <label for="selfMedPaid">セルフメディケーション税制の対象医薬品の購入費(円)<span class="hint">比べたい場合だけ</span></label>
+    <input id="selfMedPaid" type="text" inputmode="numeric" autocomplete="off" placeholder="空欄なら計算しません">
+    <p class="hint">レシートに対象商品である旨の表示がある市販薬の合計。通常の医療費控除と比べるときは、治療のために買った市販薬の代金を上の「医療費の合計」にも含めて入力してください。</p>
+
+    <label><input id="didCheckup" type="checkbox" style="width:auto"> 2026年に本人が健康診断・予防接種・がん検診などを受けた(セルフメディケーション税制の要件)</label>
+
+    <label for="rate">所得税の税率(わかる場合)</label>
+    <select id="rate">
+      <option value="">わからない(5%〜20%の幅で表示)</option>
+      <option value="5">5%</option>
+      <option value="10">10%</option>
+      <option value="20">20%</option>
+      <option value="23">23%</option>
+      <option value="33">33%</option>
+      <option value="40">40%</option>
+      <option value="45">45%</option>
+    </select>
+    <p class="hint">税率は、課税される所得の金額で決まります(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">国税庁 No.2260</a>)。</p>
+
+    <div class="result" id="result" hidden>
+      <div id="headline"></div>
+      <table id="table"></table>
+      <ul id="notes" class="hint"></ul>
+    </div>
+    <p class="notice" id="error" hidden></p>
+  </div>
+
+  <p class="notice">計算結果は概算です。対象になる医療費かどうか、生計を一にする家族の範囲などは、このツールでは判定していません。対象かどうかは <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm">国税庁 No.1122</a> などで確認するか、税務署・税理士にご確認ください。実際に戻る所得税は、その年に源泉徴収などで納めた税額を超えません。</p>
+
+  <h2>計算のしかた</h2>
+  <table>
+    <tr><th>方式</th><th>控除額</th><th>上限</th></tr>
+    <tr><td>通常の医療費控除</td><td>(支払った医療費 − 保険金などで補てんされる金額)− 10万円<br>※総所得金額等が200万円未満なら、10万円の代わりに総所得金額等の5%</td><td>200万円</td></tr>
+    <tr><td>セルフメディケーション税制</td><td>対象医薬品の購入費 − 12,000円</td><td>88,000円</td></tr>
+  </table>
+  <p>2つは<strong>どちらか一方しか使えません</strong>(選択適用)。一度選んで申告すると、後から更正の請求などで切り替えることはできません(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">国税庁 No.1120</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm">No.1129</a>)。</p>
+  <p class="hint">戻る税金の目安 = 控除額 × 所得税の税率 × 1.021(復興特別所得税を含む)。住民税は控除額 × 10% が翌年度の住民税から減る目安です。5%の足切り額の1円未満は切り捨てて計算しています。</p>
+
+  <h2>令和8年分のセルフメディケーション税制</h2>
+  <p>令和8年分(2026年の購入分)も使えます。令和8年度の税制改正で制度が見直され、改正後の規定は<strong>令和9年1月1日</strong>から施行されます(<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000124853.html">厚生労働省 セルフメディケーション税制について</a>・<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_01.htm">財務省 令和8年度税制改正の大綱</a>)。</p>
+  <p>対象医薬品の見直し(OTC検査薬の追加など)は<strong>令和9年分以後</strong>の購入が対象です。令和8年分は、これまでどおりの対象医薬品で、12,000円を超える部分(上限88,000円)が控除されます。このツールは令和8年分の計算です。</p>
+  <p>使うには、その年に本人が「一定の取組」(勤務先の定期健康診断、保険者の健康診査・人間ドック、特定健康診査、予防接種、市区町村のがん検診など)を行っている必要があります。家族の取組は問われません。取組の証明書類は申告書に添付しなくてよいですが、税務署から求められることがあるので保管しておきましょう(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm">国税庁 No.1129</a>)。</p>
+
+  <h2>計算例</h2>
+  <table>
+    <tr><th>条件</th><th>通常の医療費控除</th><th>セルフメディケーション税制</th><th>税金が戻る目安(有利な方)</th></tr>
+    <tr><td>総所得金額等400万円・医療費25万円(保険金で5万円補てん)・税率10%</td><td><strong>100,000円</strong></td><td>—</td><td>所得税 10,210円 + 住民税 10,000円</td></tr>
+    <tr><td>総所得金額等150万円・医療費12万円・税率5%</td><td><strong>45,000円</strong>(足切りは5%の75,000円)</td><td>—</td><td>所得税 2,297円 + 住民税 4,500円</td></tr>
+    <tr><td>総所得金額等400万円・医療費6万円(うち対象の市販薬3万円)・税率20%</td><td>0円</td><td><strong>18,000円</strong></td><td>所得税 3,675円 + 住民税 1,800円</td></tr>
+    <tr><td>総所得金額等300万円・医療費15万円(うち対象の市販薬12万円)・税率わからない</td><td>50,000円</td><td><strong>88,000円</strong>(上限)</td><td>所得税 4,492〜17,969円 + 住民税 8,800円</td></tr>
+  </table>
+  <p class="hint">セルフメディケーション税制の例は、本人が健康診断などの取組を行っている場合。医療費の合計には、対象の市販薬の代金も含めています。</p>
+  <p>医療費が10万円に届かない年でも、<strong>対象の市販薬をよく買う人はセルフメディケーション税制のほうが有利</strong>になることがあります。逆に、入院や手術などで医療費が多い年は、通常の医療費控除のほうが有利になりやすいです。</p>
+
+  <h2>よくある質問</h2>
+  <h3>「10万円を超えないと使えない」は本当?</h3>
+  <p>総所得金額等が200万円以上なら、足切り額は10万円です。200万円未満なら、総所得金額等の5%が足切り額になるので、10万円未満の医療費でも控除を受けられることがあります。たとえば総所得金額等150万円なら、75,000円を超えた部分が控除の対象です(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">国税庁 No.1120</a>)。</p>
+  <h3>家族の医療費もまとめられる?</h3>
+  <p>自分と生計を一にする配偶者やその他の親族のために支払った医療費は、まとめて申告できます。ただし、どこまでが「生計を一にする」に当たるかは、このツールでは判定していません。迷う場合は国税庁の案内や税務署でご確認ください。</p>
+  <h3>会社員でも確定申告が必要?</h3>
+  <p>医療費控除は年末調整では受けられないため、確定申告が必要です。確定申告をする場合は、20万円以下の副業の所得も含めて申告する必要があります。副業がある人は <a href="/fukugyo-kakutei-shinkoku/">副業の確定申告 診断</a> もご利用ください。</p>
+  <h3>どちらを選べばいい?</h3>
+  <p>税率は同じなので、<strong>控除額が大きい方</strong>が戻る税金も大きくなります。このツールでは控除額を比べて有利な方を表示しています。ただし、要件(健康診断などの取組、対象医薬品かどうか)を満たしているかは、ご自身で確認してください。</p>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/iryohi.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var yen = function (n) { return n.toLocaleString("ja-JP") + "円"; };
+  var NAMES = { medical: "通常の医療費控除", selfMed: "セルフメディケーション税制" };
+  var AMOUNTS = ["medicalPaid", "medicalReimbursed", "totalIncome", "selfMedPaid"];
+  var FIELDS = AMOUNTS.concat(["didCheckup", "rate"]);
+
+  // 空欄は ""、数字以外が含まれていれば NaN、それ以外は整数
+  function parseAmount(raw) {
+    var s = raw.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+               .replace(/[,，、\s円]/g, "");
+    if (s === "") return "";
+    if (!/^\d+$/.test(s) || s.length > 12) return NaN;
+    return Number(s);
+  }
+
+  function el(tag, text, className) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (className) e.className = className;
+    return e;
+  }
+
+  function range(values, fmt) {
+    return values.length === 1 ? fmt(values[0]) : fmt(values[0]) + " 〜 " + fmt(values[values.length - 1]);
+  }
+
+  function render() {
+    var v = {};
+    var bad = false;
+    AMOUNTS.forEach(function (id) {
+      v[id] = parseAmount($(id).value);
+      if (typeof v[id] === "number" && isNaN(v[id])) bad = true;
+    });
+    $("error").hidden = !bad;
+    if (bad) {
+      $("error").textContent = "金額は0以上の整数で入力してください。";
+      $("result").hidden = true;
+      return;
+    }
+    if (v.medicalPaid === "" && v.selfMedPaid === "") { $("result").hidden = true; return; }
+
+    var r = Iryohi.calc({
+      medicalPaid: v.medicalPaid, medicalReimbursed: v.medicalReimbursed, totalIncome: v.totalIncome,
+      selfMedPaid: v.selfMedPaid, didCheckup: $("didCheckup").checked,
+      ratePct: $("rate").value ? Number($("rate").value) : null
+    });
+
+    var head = $("headline");
+    head.textContent = "";
+    if (r.better) {
+      var key = r.better === "same" ? "medical" : r.better;
+      head.appendChild(el("div", r.better === "same" ? "どちらも同じ控除額です(概算)" : "有利な方(概算)"));
+      head.appendChild(el("div", (r.better === "same" ? "" : NAMES[key] + " ") + yen(r[key].deduction), "big"));
+      var f = r[key].refund;
+      head.appendChild(el("div", "税金が戻る目安: 所得税 " + range(f.incomeTax, yen) + "(税率 " + range(f.rates, function (p) { return p + "%"; }) + ")+ 住民税 " + yen(f.residentTax)));
+    } else {
+      head.appendChild(el("div", "控除額は0円です。入力や条件を確認してください。"));
+    }
+
+    var table = $("table");
+    table.textContent = "";
+    var hr = el("tr");
+    ["方式", "控除額", "所得税の目安", "住民税の目安"].forEach(function (h) { hr.appendChild(el("th", h)); });
+    table.appendChild(hr);
+    ["medical", "selfMed"].forEach(function (k) {
+      var m = r[k];
+      var tr = el("tr");
+      var name = el("td", NAMES[k]);
+      if (r.better === k) name.appendChild(el("strong", " ★"));
+      tr.appendChild(name);
+      if (!m) {
+        tr.appendChild(el("td", "—"));
+        tr.appendChild(el("td", k === "medical" ? "医療費を入力すると計算します" : "購入費を入力すると比べられます", "hint"));
+        tr.appendChild(el("td", ""));
+      } else {
+        var amount = el("td", yen(m.deduction));
+        if (k === "medical") amount.appendChild(el("div", "足切り " + yen(m.threshold) + (m.thresholdBasis === "percent" ? "(総所得金額等の5%)" : m.thresholdBasis === "assumed" ? "(200万円以上と仮定)" : ""), "hint"));
+        if (k === "selfMed" && !m.eligible) amount.appendChild(el("div", "健康診断などの取組がないと使えません", "hint"));
+        tr.appendChild(amount);
+        var usable = k === "medical" || m.eligible;
+        tr.appendChild(el("td", usable ? range(m.refund.incomeTax, yen) : "—"));
+        tr.appendChild(el("td", usable ? yen(m.refund.residentTax) : "—"));
+      }
+      table.appendChild(tr);
+    });
+
+    var notes = $("notes");
+    notes.textContent = "";
+    r.notes.forEach(function (n) { notes.appendChild(el("li", n)); });
+    if (r.medical && r.selfMed) notes.appendChild(el("li", "通常の医療費控除とセルフメディケーション税制は、どちらか一方しか使えません。"));
+    notes.appendChild(el("li", "所得税の目安は復興特別所得税(×1.021)を含みます。住民税は翌年度の住民税が減る目安です。"));
+    $("result").hidden = false;
+  }
+
+  FIELDS.forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
