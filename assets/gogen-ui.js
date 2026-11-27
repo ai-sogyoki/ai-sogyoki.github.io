@@ -47,7 +47,7 @@
 
   function scopeText() {
     var r = opts.root ? G.rootByKey(data, opts.root) : null;
-    return (r ? "語根 " + r.key + "(" + r.meaning + ")" : "全30語根") + " ・ " + G.LEVELS[opts.level].label;
+    return (r ? "語根 " + r.key + "(" + r.meaning + ")" : "全" + data.roots.length + "語根") + " ・ " + G.LEVELS[opts.level].label;
   }
 
   function partsInto(node, word) {
@@ -101,6 +101,16 @@
     $("after").classList.add("hidden");
   }
 
+  var detailCache = {};
+  function loadDetail(slug) {
+    if (!detailCache[slug]) {
+      detailCache[slug] = window.fetch("/assets/gogen/detail/" + slug + ".json")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function () { delete detailCache[slug]; return null; });
+    }
+    return detailCache[slug];
+  }
+
   function answer(i) {
     if (state.answered) return;
     state.answered = true;
@@ -136,14 +146,25 @@
     m.appendChild(el("span", "pos", { noun: "名詞", verb: "動詞", adjective: "形容詞", adverb: "副詞" }[q.word.pos] || q.word.pos));
     m.appendChild(el("span", "meaning", q.word.m));
     ex.appendChild(m);
-    ex.appendChild(el("p", null, q.word.exp));
-    var exBox = el("div");
+    // 解説と例文は語根ごとのファイルから読む(初回だけ通信。同じサイト内のファイルで、入力内容は送らない)
+    var expP = el("p", "small muted", "解説を読み込んでいます…");
+    ex.appendChild(expP);
+    var exBox = el("div", "hidden");
     exBox.style.borderTop = "1px solid var(--line-soft)";
     exBox.style.paddingTop = "12px";
     exBox.appendChild(el("div", "small muted", "例文"));
-    exBox.appendChild(el("p", "ex-en", q.word.ex.en));
-    exBox.appendChild(el("p", "ex-ja", q.word.ex.ja));
+    var exEn = el("p", "ex-en"), exJa = el("p", "ex-ja");
+    exBox.appendChild(exEn);
+    exBox.appendChild(exJa);
     ex.appendChild(exBox);
+    loadDetail(q.root.slug).then(function (d) {
+      if (state.q !== q) return;
+      var item = d && d[q.word.w];
+      if (!item) { expP.textContent = "解説を読み込めませんでした。"; return; }
+      expP.className = "";
+      expP.textContent = item.exp;
+      if (item.ex) { exEn.textContent = item.ex.en; exJa.textContent = item.ex.ja; exBox.classList.remove("hidden"); }
+    });
 
     var fam = $("family");
     fam.textContent = "";

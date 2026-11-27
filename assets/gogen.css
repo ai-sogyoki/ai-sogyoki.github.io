@@ -153,3 +153,23 @@ body.gogen { margin: 0; background: var(--paper); color: var(--ink); font-family
 .hidden { display: none !important; }
 footer.g-foot { max-width: 1120px; margin: 0 auto; padding: 32px 24px 40px; color: var(--muted); font-size: 13px; }
 footer.g-foot a { color: var(--muted); }
+
+/* 単語検索・語根の一覧 */
+.search-box { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.search-box input { font: inherit; font-size: 18px; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--chip); background: var(--surface); color: var(--ink); width: 100%; }
+.search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.search-list { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.search-hit { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.search-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.search-word { font: inherit; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; text-align: left; }
+.search-word:hover { text-decoration: underline; }
+.search-meaning { flex: 1 1 200px; }
+.search-more { border-top: 1px solid var(--line-soft); padding-top: 10px; margin-top: 4px; }
+.search-more p { margin: 0 0 8px; }
+.az { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.az a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; font-family: var(--serif); font-size: 17px; }
+.root-index { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 20px; }
+.root-index li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.root-index a { font-family: var(--serif); font-size: 17px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.root-index .ja { flex: 1; font-size: 14px; }
+.root-index .n { font-size: 12px; color: var(--muted); white-space: nowrap; }
