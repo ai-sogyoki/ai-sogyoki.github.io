@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP 所得税の速算表 計算問題ドリル(令和8年4月1日法令)|課税所得から所得税額</title>
+<meta name="description" content="課税される所得金額から所得税額を速算表で求めるFP3級・2級の計算練習。税率5%〜45%の7段階と控除額を、数字を変えて何問でも。復興特別所得税の扱いも解説。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/shotokuzei-sokusanhyo/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル: 所得税の速算表</p>
+  <h1>FP 計算問題ドリル: 所得税の速算表</h1>
+  <p class="lead">課税される所得金額から、所得税の速算表で所得税額を求める練習です。どの段に当てはまるかの判定と、控除額の引き忘れを、数字を変えて何度でも確認できます。</p>
+  <div class="card" id="drill" data-topic="shotokuzei">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>速算表の使い方</h2>
+  <p><strong>所得税額 = 課税される所得金額 × 税率 − 控除額</strong>(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">国税庁 No.2260</a>)</p>
+  <ul>
+    <li>課税される所得金額は、1,000円未満の端数を切り捨てた金額です。</li>
+    <li>税率は5%〜45%の7段階です。速算表は問題を出すときに一緒に表示します。</li>
+    <li>たとえば課税される所得金額が700万円なら、700万円 × 23% − 636,000円 = 974,000円です。</li>
+    <li>実際に納める税額は、これに復興特別所得税(所得税額の2.1%)が加わります。このドリルの答えは、所得税額だけです。</li>
+  </ul>
+  <h2>よくある間違い</h2>
+  <ul>
+    <li>控除額を引き忘れる。所得税は超えた部分にだけ高い税率がかかる超過累進税率なので、全額に税率を掛けたら、その段の控除額を必ず引きます。</li>
+    <li>段の境目(1,950,000円、3,300,000円など)で、どちらの段かを取り違える。</li>
+  </ul>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a></li>
+    <li><a href="/fp-keisan/">全分野からランダムに出題</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>

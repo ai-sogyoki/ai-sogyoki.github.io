@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP 6つの係数 計算問題ドリル|終価・現価・年金終価・減債基金・資本回収・年金現価</title>
+<meta name="description" content="FP3級・2級の6つの係数(終価係数・現価係数・年金終価係数・減債基金係数・資本回収係数・年金現価係数)の使い分けを、係数表つきで何問でも練習。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/6tsu-no-keisu/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル: 6つの係数</p>
+  <h1>FP 計算問題ドリル: 6つの係数</h1>
+  <p class="lead">毎回、係数表(6つの係数)を表示して出題します。問題文を読んで、どの係数を使うかを選ぶ練習です。利率・年数・金額は毎回変わります。</p>
+  <div class="card" id="drill" data-topic="keisu">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>6つの係数の使い分け</h2>
+  <table>
+    <tr><th>係数</th><th>求めるもの</th><th>例</th></tr>
+    <tr><td>終価係数</td><td>いまの元本が、複利で何年後にいくらになるか</td><td>100万円を年2%で10年運用すると?</td></tr>
+    <tr><td>現価係数</td><td>何年後の目標額のために、いま必要な元本</td><td>10年後に100万円をつくるには、いまいくら?</td></tr>
+    <tr><td>年金終価係数</td><td>毎年同じ額を積み立てたときの、何年後の元利合計</td><td>毎年10万円を10年積み立てると?</td></tr>
+    <tr><td>減債基金係数</td><td>何年後の目標額のために、毎年積み立てる額</td><td>10年後に100万円をつくるには、毎年いくら?</td></tr>
+    <tr><td>資本回収係数</td><td>いまの元本を運用しながら取り崩すときの、毎年の受取額(ローンの毎年の返済額も)</td><td>1,000万円を10年で取り崩すと、毎年いくら?</td></tr>
+    <tr><td>年金現価係数</td><td>毎年同じ額を受け取るために、いま必要な元本</td><td>毎年100万円を10年受け取るには、いまいくら?</td></tr>
+  </table>
+  <p>覚え方: 「いま → 将来」は終価、「将来 → いま」は現価。毎年の積立・受取がからむと「年金」がつきます。減債基金係数は年金終価係数の逆数、資本回収係数は年金現価係数の逆数です。</p>
+  <p class="hint">係数は、年1回複利・毎年末の積立/受取として計算し、小数第3位に四捨五入した値です。試験の問題文で示される係数表の値と、端数が違う場合があります。</p>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a></li>
+    <li><a href="/fp-keisan/">全分野からランダムに出題</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>

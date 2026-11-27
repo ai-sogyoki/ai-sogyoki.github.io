@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP 贈与税の計算問題ドリル(令和8年4月1日法令)|基礎控除110万円・一般税率と特例税率</title>
+<meta name="description" content="FP3級・2級の贈与税(暦年課税)の計算を何問でも。基礎控除110万円、一般贈与財産と特例贈与財産(18歳以上が父母・祖父母から)の速算表の使い分けを、解説つきで練習。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/zoyozei/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル: 贈与税</p>
+  <h1>FP 計算問題ドリル: 贈与税</h1>
+  <p class="lead">暦年課税の贈与税を、速算表で求める練習です。一般税率と特例税率のどちらの表を使うか、贈与した人ともらった人の関係と年齢から判断します。</p>
+  <div class="card" id="drill" data-topic="zoyo">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>贈与税(暦年課税)の計算のしかた</h2>
+  <p><strong>贈与税額 =(1年間にもらった財産の合計 − 基礎控除110万円)× 税率 − 控除額</strong>(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm">国税庁 No.4408</a>)</p>
+  <h2>一般税率と特例税率の使い分け</h2>
+  <table>
+    <tr><th>速算表</th><th>使う場面</th></tr>
+    <tr><td>特例贈与財産用(特例税率)</td><td>贈与を受けた年の1月1日に<strong>18歳以上</strong>の人が、<strong>直系尊属(父母・祖父母など)</strong>から受けた贈与</td></tr>
+    <tr><td>一般贈与財産用(一般税率)</td><td>それ以外。夫婦間、兄弟間、18歳未満の子が親から受けた贈与など</td></tr>
+  </table>
+  <p>たとえば500万円の贈与なら、基礎控除後は390万円です。特例税率なら 390万円 × 15% − 10万円 = <strong>48.5万円</strong>、一般税率なら 390万円 × 20% − 25万円 = <strong>53万円</strong>です。速算表は問題を出すときに両方表示するので、どちらを使うかも練習できます。</p>
+  <h2>よくある間違い</h2>
+  <ul>
+    <li>基礎控除の110万円を引かずに速算表に当てはめる。</li>
+    <li>年齢を贈与の日で判断する(正しくは、贈与を受けた年の1月1日現在)。</li>
+    <li>夫婦間の贈与に特例税率を使う(直系尊属ではないので一般税率)。</li>
+  </ul>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a></li>
+    <li><a href="/fp-keisan/">全分野からランダムに出題</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>

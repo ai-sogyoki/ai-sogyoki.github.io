@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP 一時所得の計算問題ドリル(令和8年4月1日法令)|特別控除50万円と総所得金額</title>
+<meta name="description" content="FP3級・2級の一時所得の計算問題を何問でも。満期保険金・懸賞金の一時所得、特別控除(最高50万円)、総所得金額に算入する2分の1まで、解説と国税庁の根拠つき。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/ichiji-shotoku/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル: 一時所得</p>
+  <h1>FP 計算問題ドリル: 一時所得</h1>
+  <p class="lead">満期保険金や懸賞の賞金などの「一時所得」と、それを含めた総所得金額を求める練習です。特別控除の50万円と、総所得金額に入れるときの1/2を、数字を変えて何度でも確認できます。</p>
+  <div class="card" id="drill" data-topic="ichiji">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>一時所得の計算のしかた</h2>
+  <p><strong>一時所得の金額 = 総収入金額 − 収入を得るために支出した金額 − 特別控除額(最高50万円)</strong>(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1490.htm">国税庁 No.1490</a>)</p>
+  <ul>
+    <li>差し引く支出は、その収入を得るために<strong>直接要した金額</strong>に限られます。満期保険金なら、自分が負担した払込保険料の総額です。</li>
+    <li>特別控除は「最高50万円」です。収入から支出を引いた額が50万円以下なら、一時所得は0円になります。</li>
+    <li>一時所得は、<strong>その金額の1/2</strong>を給与所得などのほかの所得と合計して総所得金額を求めます。</li>
+  </ul>
+  <h2>一時所得にならないもの</h2>
+  <p>一時払養老保険などで保険期間が5年以内といった要件を満たすものの差益や、懸賞金付預貯金の懸賞金は、一時所得ではなく 20.315% の源泉分離課税です(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1490.htm">国税庁 No.1490</a>)。このドリルでは、一時払いではない養老保険の満期保険金と、懸賞の賞金(金銭)だけを出題します。</p>
+  <h2>よくある間違い</h2>
+  <ul>
+    <li>特別控除の50万円を引く前に1/2を掛けてしまう(正しくは、50万円を引いてから1/2)。</li>
+    <li>総所得金額に一時所得の全額を足してしまう。</li>
+  </ul>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a></li>
+    <li><a href="/fp-keisan/">全分野からランダムに出題</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>

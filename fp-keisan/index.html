@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP計算問題ドリル(令和8年4月1日法令)|数字が毎回変わる無料の計算練習 FP3級・2級</title>
+<meta name="description" content="FP3級・2級の計算問題を、数字を変えて何問でも解ける無料ドリル。退職所得・一時所得・所得税の速算表・相続税・贈与税・6つの係数。途中式と国税庁の根拠つき、登録不要。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル(FP3級・2級)</p>
+  <h1>FP 計算問題ドリル(FP3級・2級)</h1>
+  <p class="lead">FP技能検定でよく出る計算問題を、<strong>数字を変えて何問でも</strong>解ける無料のドリルです。下では全分野からランダムに出題します。分野を決めて練習したいときは、下の分野別のページへ。</p>
+  <div class="card" id="drill" data-topic="mix">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>分野別のドリル</h2>
+  <ul class="tool-list">
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a>
+      <p>FP3級・2級の退職所得の計算問題を、数字を変えて何問でも解けるドリル。</p></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a>
+      <p>FP3級・2級の一時所得の計算問題を何問でも。</p></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a>
+      <p>課税される所得金額から所得税額を速算表で求めるFP3級・2級の計算練習。</p></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a>
+      <p>FP3級・2級の相続税の計算を何問でも。</p></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a>
+      <p>FP3級・2級の贈与税(暦年課税)の計算を何問でも。</p></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a>
+      <p>FP3級・2級の6つの係数(終価係数・現価係数・年金終価係数・減債基金係数・資本回収係数・年金現価係数)の使い分けを、係数表つきで何問でも練習。</p></li>
+  </ul>
+  <h2>このドリルの特長</h2>
+  <ul>
+    <li><strong>数字が毎回変わる</strong>ので、答えを覚えてしまうことがありません。</li>
+    <li>答えは計算プログラムで出し、テスト(国税庁の計算例との照合など)で検算しています。解き方の途中式と、根拠になる国税庁のページを表示します。</li>
+    <li>古い問題集や過去の試験問題の数字は、その後の法改正で今の法令と合わないことがあります。このドリルは、令和8年4月1日の法令基準日にそろえて作っています。</li>
+    <li>登録不要・無料。入力した答えはどこにも送信されません。</li>
+  </ul>
+  <p>税金の計算をもっと実務寄りに確かめたい人は、<a href="/iryohi-kojo/">医療費控除 計算機</a>・<a href="/fudosan-shotoku/">賃貸収入(不動産所得)の計算</a>・<a href="/gensen-gyakusan/">源泉徴収 逆算</a> も使えます。</p>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a></li>
+    <li><a href="/fp-keisan/sozokuzei/">相続税</a></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP 相続税の計算問題ドリル(令和8年4月1日法令)|基礎控除・法定相続分・相続税の総額</title>
+<meta name="description" content="FP3級・2級の相続税の計算を何問でも。遺産に係る基礎控除(3,000万円+600万円×法定相続人の数)、養子・相続放棄の数え方、法定相続分、相続税の総額を、家族構成を変えて練習。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fp-keisan/sozokuzei/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <p class="hint"><a href="/fp-keisan/">FP 計算問題ドリル</a> &gt; FP 計算問題ドリル: 相続税</p>
+  <h1>FP 計算問題ドリル: 相続税</h1>
+  <p class="lead">相続税の基礎控除額、法定相続分に応ずる取得金額、相続税の総額の3種類を、家族構成と金額を変えて出題します。養子の数の制限や、相続を放棄した人の数え方も練習できます。</p>
+  <div class="card" id="drill" data-topic="sozoku">
+    <p class="hint" id="qno"></p>
+    <p id="question" style="font-weight:600"></p>
+    <div id="extra"></div>
+    <label for="answer">答え(円)</label>
+    <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="例: 2500000 または 250万">
+    <button id="check" type="button">答え合わせ</button>
+    <button id="reveal" type="button" style="background:var(--muted)">答えを見る</button>
+    <button id="next" type="button" style="background:var(--surface);color:var(--accent);border:1px solid var(--accent)">次の問題</button>
+    <p class="notice" id="error" hidden></p>
+    <div class="result" id="result" hidden>
+      <div id="verdict"></div>
+      <p class="hint" style="margin-bottom:0">解き方</p>
+      <ol id="steps"></ol>
+      <div id="sourcesWrap"><p class="hint" style="margin-bottom:0">根拠</p><ul id="sources" class="hint"></ul></div>
+    </div>
+    <p class="hint" id="score"></p>
+    <p class="hint">数字は毎回変わります。問題番号つきの URL を開くと同じ問題を出せます。入力した答えはどこにも送信されません。</p>
+  </div>
+
+  <p class="notice">このドリルの問題は、<strong>令和8年(2026年)4月1日現在の法令</strong>にもとづいて AI創業記が作った自作問題です。日本FP協会・金融財政事情研究会(きんざい)とは関係がなく、過去の試験問題は使っていません。FP技能検定(2級・3級 CBT)では、2026年6月〜2027年5月の試験がこの法令基準日で出題されます(<a href="https://www.jafp.or.jp/exam/schedule/">日本FP協会 試験日程</a>)。答えの数字は計算プログラムで検算していますが、誤りに気づいたらお知らせください。</p>
+
+  <h2>遺産に係る基礎控除額</h2>
+  <p><strong>3,000万円 + 600万円 × 法定相続人の数</strong>(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm">国税庁 No.4152</a>)</p>
+  <ul>
+    <li>相続を放棄した人がいても、<strong>放棄がなかったものとして</strong>数えます。</li>
+    <li>養子は、被相続人に実子がいれば<strong>1人まで</strong>、実子がいなければ<strong>2人まで</strong>数えます(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm">国税庁 No.4170</a>)。</li>
+  </ul>
+  <h2>法定相続分(民法第900条)</h2>
+  <table>
+    <tr><th>相続人</th><th>配偶者</th><th>配偶者以外</th></tr>
+    <tr><td>配偶者と子</td><td>1/2</td><td>子全体で1/2(均等に分ける。養子も実子と同じ)</td></tr>
+    <tr><td>配偶者と父母(直系尊属)</td><td>2/3</td><td>父母全体で1/3</td></tr>
+    <tr><td>配偶者と兄弟姉妹</td><td>3/4</td><td>兄弟姉妹全体で1/4</td></tr>
+  </table>
+  <p class="hint">子がいれば父母・兄弟姉妹は相続人になりません。子がいなければ父母、父母もいなければ兄弟姉妹が相続人です。父母の一方だけが同じ兄弟姉妹の扱いは、このドリルでは出題しません。</p>
+  <h2>相続税の総額の求め方</h2>
+  <ol>
+    <li>課税価格の合計額 − 基礎控除額 = 課税遺産総額</li>
+    <li>課税遺産総額を、各法定相続人が法定相続分どおりに取得したと仮定して分ける</li>
+    <li>それぞれの金額を相続税の速算表に当てはめて税額を出し、合計する(= 相続税の総額)</li>
+  </ol>
+  <p>たとえば課税価格の合計額が1億円で、相続人が配偶者と子2人なら、基礎控除額は4,800万円、課税遺産総額は5,200万円です。配偶者2,600万円 × 15% − 50万円 = 340万円、子1人1,300万円 × 15% − 50万円 = 145万円で、総額は 340万円 + 145万円 × 2人 = <strong>630万円</strong>です(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm">国税庁 No.4155 相続税の速算表</a>)。</p>
+
+  <h2>ほかの分野のドリル</h2>
+  <ul>
+    <li><a href="/fp-keisan/taishoku-shotoku/">退職所得</a></li>
+    <li><a href="/fp-keisan/ichiji-shotoku/">一時所得</a></li>
+    <li><a href="/fp-keisan/shotokuzei-sokusanhyo/">所得税の速算表</a></li>
+    <li><a href="/fp-keisan/zoyozei/">贈与税</a></li>
+    <li><a href="/fp-keisan/6tsu-no-keisu/">6つの係数</a></li>
+    <li><a href="/fp-keisan/">全分野からランダムに出題</a></li>
+  </ul>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fpdrill.js"></script>
+<script src="/assets/fpdrill-ui.js"></script>
+</body>
+</html>
