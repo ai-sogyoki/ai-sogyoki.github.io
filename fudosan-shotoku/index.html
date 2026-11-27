@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不動産所得 計算|会社員の副業大家の確定申告・減価償却(中古は簡便法)【令和8年分】</title>
+<meta name="description" content="家賃収入から不動産所得を計算。建物の減価償却費(定額法・中古は簡便法・取得年は月割)、青色申告特別控除、赤字の損益通算(土地の借入金利子は対象外)、会社員の20万円ルールと税金の目安までまとめて計算します。登録不要・入力は送信されません。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://ai-sogyoki-github-io.ai-sogyoki.workers.dev/fudosan-shotoku/">
+</head>
+<body>
+<header><a class="brand" href="/">AI創業記 ツール</a></header>
+<main>
+  <h1>賃貸収入(不動産所得)の計算と確定申告の目安</h1>
+  <p class="lead">マンション1室やアパートを貸している会社員・個人の大家さん向け。<strong>家賃収入と経費から不動産所得を計算</strong>し、建物の減価償却費、青色申告特別控除、赤字のときの損益通算、確定申告が必要かと税金の目安までまとめて出します(令和8年分・2027年2〜3月に申告)。</p>
+
+  <div class="card">
+    <label for="revenue">年間の収入合計(円)</label>
+    <input id="revenue" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 960000">
+    <p class="hint">家賃・共益費・礼金・更新料・名義書換料、返さなくてよいことになった敷金・保証金などの合計。返す予定の敷金・保証金は含めません。令和8年中に受け取ることが決まった分(支払日が決まっている家賃は、その支払日の分)です。</p>
+
+    <h2>必要経費(年間・円)</h2>
+    <label for="taxes">租税公課(固定資産税・都市計画税・不動産取得税など)</label>
+    <input id="taxes" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 60000">
+    <label for="insurance">損害保険料(火災保険・地震保険)</label>
+    <input id="insurance" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 10000">
+    <p class="hint">数年分をまとめて払った場合は、令和8年分に当たる金額だけです。</p>
+    <label for="management">管理費・管理委託料(管理組合への管理費、管理会社への委託手数料など)</label>
+    <input id="management" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 240000">
+    <label for="repair">修繕費</label>
+    <input id="repair" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 50000">
+    <p class="hint">建物の価値を高める・使える期間を延ばす工事(資本的支出)は修繕費ではなく、減価償却の対象になることがあります。</p>
+    <label for="interest">借入金の利子(土地の分も含む合計)</label>
+    <input id="interest" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 100000">
+    <p class="hint">ローンの元本の返済は経費になりません。利子の部分だけです。</p>
+    <label for="landInterest">うち、土地を取得するための借入金の利子</label>
+    <input id="landInterest" type="text" inputmode="numeric" autocomplete="off" placeholder="赤字のときに使います。わからなければ空欄">
+    <p class="hint">経費には上の「借入金の利子」に含めたまま計算します。<strong>赤字のとき、この部分は給与など他の所得と相殺(損益通算)できません。</strong></p>
+    <label for="other">その他の経費(入居者募集の広告料、税理士報酬、物件までの交通費など)</label>
+    <input id="other" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 30000">
+
+    <label for="depMode">減価償却費</label>
+    <select id="depMode">
+      <option value="building">建物の情報から計算する</option>
+      <option value="manual">金額を直接入力する</option>
+      <option value="none">なし</option>
+    </select>
+    <div id="manual-wrap" hidden>
+      <label for="depreciation">減価償却費(円)</label>
+      <input id="depreciation" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 220000">
+      <p class="hint">設備・家具などを含め、前年の決算書・収支内訳書から計算した金額があればそれを入力します。</p>
+    </div>
+    <div id="building-wrap">
+      <label for="structure">建物の構造(住宅用)</label>
+      <select id="structure">
+        <option value="wood">木造・合成樹脂造(22年)</option>
+        <option value="mortar">木骨モルタル造(20年)</option>
+        <option value="rc">鉄筋コンクリート造・鉄骨鉄筋コンクリート造(47年)</option>
+        <option value="brick">れんが造・石造・ブロック造(38年)</option>
+        <option value="steel4">鉄骨造(骨格材の肉厚4mm超)(34年)</option>
+        <option value="steel3_4">軽量鉄骨造(肉厚3mm超4mm以下)(27年)</option>
+        <option value="steel3">軽量鉄骨造(肉厚3mm以下)(19年)</option>
+      </select>
+      <p class="hint">( )内は住宅用の法定耐用年数。構造は登記事項証明書や売買契約書で確認できます。</p>
+
+      <label for="used">新築か中古か</label>
+      <select id="used">
+        <option value="0">新築で取得した</option>
+        <option value="1">中古で取得した</option>
+      </select>
+      <div id="elapsed-wrap" hidden>
+        <label for="elapsedYears">取得した時点の築年数(経過年数)</label>
+        <select id="elapsedYears"></select>
+        <select id="elapsedMonths" aria-label="経過年数の月数"></select>
+        <p class="hint">建てられてから、あなたが取得した時までの期間です。中古は「簡便法」で耐用年数を短くして計算します。</p>
+      </div>
+
+      <label for="cost">建物の取得価額(円)</label>
+      <input id="cost" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 10000000">
+      <p class="hint"><strong>土地は減価償却しません。</strong>土地と建物をまとめて買った場合は、建物の分だけを入力します(内訳は売買契約書の建物価格・消費税額などで確認します)。</p>
+
+      <label for="acqYear">取得して貸し始めた年・月</label>
+      <select id="acqYear"></select>
+      <select id="acqMonth" aria-label="取得した月"></select>
+    </div>
+
+    <label for="filing">申告の種類</label>
+    <select id="filing">
+      <option value="white">白色申告</option>
+      <option value="blue65">青色申告(複式簿記+e-Tax または優良な電子帳簿)最大65万円</option>
+      <option value="blue55">青色申告(複式簿記・期限内に書面で提出)最大55万円</option>
+      <option value="blue10">青色申告(簡易な記帳)最大10万円</option>
+    </select>
+    <div id="scale-wrap" hidden>
+      <label for="scale">事業的規模(おおむね5棟10室以上)ですか</label>
+      <select id="scale">
+        <option value="no">いいえ(マンション数室・アパート1棟で10室未満など)</option>
+        <option value="yes">はい(独立家屋5棟以上、またはアパート等10室以上)</option>
+        <option value="unsure">わからない</option>
+      </select>
+    </div>
+
+    <label for="employee">本業の給与</label>
+    <select id="employee">
+      <option value="1">勤務先は1か所で、年末調整を受けている(会社員)</option>
+      <option value="0">それ以外(個人事業主・給与2か所以上・年金生活など)</option>
+    </select>
+
+    <label for="otherIncome">不動産以外の、給与以外の所得(円)</label>
+    <input id="otherIncome" type="text" inputmode="numeric" autocomplete="off" placeholder="副業の雑所得など。なければ空欄">
+
+    <label><input id="wantsFiling" type="checkbox" style="width:auto"> 医療費控除・ふるさと納税(ワンストップ特例なし)などで確定申告をする</label>
+
+    <label for="rate">所得税の税率(わかる場合)</label>
+    <select id="rate">
+      <option value="">わからない(5%〜20%の幅で表示)</option>
+      <option value="5">5%</option>
+      <option value="10">10%</option>
+      <option value="20">20%</option>
+      <option value="23">23%</option>
+      <option value="33">33%</option>
+      <option value="40">40%</option>
+      <option value="45">45%</option>
+    </select>
+    <p class="hint">税率の目安は <a href="/fukugyo-kakutei-shinkoku/">副業の確定申告 要否診断</a> のページの表、または <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">国税庁 No.2260</a> を参照してください。</p>
+
+    <div class="result" id="result" hidden>
+      <div>不動産所得(概算)</div>
+      <div class="big" id="v-income"></div>
+      <table id="breakdown"></table>
+      <div style="margin-top:12px">所得税の確定申告</div>
+      <div class="big" id="v-tax" style="font-size:1.3rem"></div>
+      <div style="margin-top:12px">住民税の申告</div>
+      <div class="big" id="v-resident" style="font-size:1.3rem"></div>
+      <table id="estimate"></table>
+      <ul id="notes"></ul>
+      <p class="hint">根拠: <span id="sources"></span></p>
+    </div>
+    <p class="notice" id="error" hidden></p>
+  </div>
+
+  <p class="notice">結果はすべて<strong>概算</strong>です。入力はブラウザの中だけで計算し、どこにも送信しません。実際の所得や税額は、所得控除や他の所得、経費の判断によって変わります。最終的な判断は、税務署・お住まいの市区町村・税理士にご確認ください。</p>
+
+  <h2>計算のしかた</h2>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>総収入金額</td><td>家賃、共益費、礼金・権利金・更新料、名義書換料、返還を要しない敷金・保証金など</td></tr>
+    <tr><td>− 必要経費</td><td>租税公課、損害保険料、管理費、修繕費、借入金の利子、減価償却費など</td></tr>
+    <tr><td>− 青色申告特別控除</td><td>白色は0円。青色は最大65万円・55万円(事業的規模の場合)、それ以外は最大10万円。控除前の不動産所得が限度</td></tr>
+    <tr><td>= 不動産所得</td><td>赤字なら、給与所得などと損益通算できる(土地を取得するための借入金の利子の部分を除く)</td></tr>
+  </table>
+  <p>出典: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm">国税庁 No.1370</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm">No.2072 青色申告特別控除</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1373.htm">No.1373 事業的規模</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1391.htm">No.1391 不動産所得の赤字</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/039.pdf">青色申告決算書(不動産所得用)の書き方</a></p>
+
+  <h2>建物の減価償却費の計算</h2>
+  <p>平成19年4月1日以後に取得した建物は<strong>定額法</strong>で計算します。土地は時間がたっても価値が減らない資産なので、減価償却しません(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm">国税庁 No.2100</a>)。</p>
+  <table>
+    <tr><th>項目</th><th>計算</th></tr>
+    <tr><td>1年分の償却費</td><td>建物の取得価額 × 定額法の償却率</td></tr>
+    <tr><td>取得した年</td><td>1年分 × 貸付けに使った月数 ÷ 12(月の途中で取得した場合は、その月を1か月と数える)</td></tr>
+    <tr><td>最後の年</td><td>未償却残高が1円になるまで(1円は残す)</td></tr>
+    <tr><td>端数</td><td>1円未満は切り上げ(国税庁の確定申告書等作成コーナーと同じ)</td></tr>
+  </table>
+  <table>
+    <tr><th>構造(住宅用)</th><th>法定耐用年数</th><th>定額法の償却率</th></tr>
+    <tr><td>木造・合成樹脂造</td><td>22年</td><td>0.046</td></tr>
+    <tr><td>木骨モルタル造</td><td>20年</td><td>0.050</td></tr>
+    <tr><td>鉄筋コンクリート造・鉄骨鉄筋コンクリート造</td><td>47年</td><td>0.022</td></tr>
+    <tr><td>れんが造・石造・ブロック造</td><td>38年</td><td>0.027</td></tr>
+    <tr><td>金属造(骨格材の肉厚4mm超)</td><td>34年</td><td>0.030</td></tr>
+    <tr><td>金属造(3mm超4mm以下)</td><td>27年</td><td>0.038</td></tr>
+    <tr><td>金属造(3mm以下)</td><td>19年</td><td>0.053</td></tr>
+  </table>
+  <p class="hint">出典: 国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/pdf/2100_01.pdf">主な減価償却資産の耐用年数表</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/pdf/2100_02.pdf">減価償却資産の償却率等表</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm">No.2106</a>、<a href="https://www.keisan.nta.go.jp/r5yokuaru/aoiroshinkoku/hitsuyokeihi/genkashokyakuhi/hasushori.html">作成コーナー「減価償却費の端数処理」</a></p>
+  <h3>中古の建物(簡便法)</h3>
+  <table>
+    <tr><th>取得した時点の建物</th><th>耐用年数</th></tr>
+    <tr><td>法定耐用年数をすべて過ぎている</td><td>法定耐用年数 × 20%</td></tr>
+    <tr><td>法定耐用年数の一部を過ぎている</td><td>(法定耐用年数 − 経過年数)+ 経過年数 × 20%</td></tr>
+  </table>
+  <p>1年未満の端数は切り捨て、2年に満たない場合は2年にします。たとえば築10年の木造なら (22 − 10) + 10 × 20% = 14年、築25年の木造なら 22 × 20% = 4.4 → 4年 です。建物を使うために取得価額の50%を超える改修をした場合などは、簡便法を使えません(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm">国税庁 No.2108</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5404.htm">No.5404</a>)。このツールは、経過年数を月数で受け取り、最後に1年未満を切り捨てています。</p>
+
+  <h2>計算例</h2>
+  <table>
+    <tr><th>ケース</th><th>不動産所得</th><th>確定申告</th><th>所得税の目安</th><th>住民税の目安</th></tr>
+    <tr><td>会社員・白色。区分マンション(RC・建物1,000万円・2020年1月取得)、家賃96万円、管理費等24万円・固定資産税6万円・保険1万円・利子10万円、税率20%</td><td>330,000円(減価償却費220,000円)</td><td>必要</td><td>67,386円</td><td>33,000円</td></tr>
+    <tr><td>会社員・青色(6室で事業的規模ではない → 控除10万円)。中古木造アパート(築10年 → 耐用年数14年)、建物600万円・2026年4月取得、家賃270万円、経費70万円、税率10%</td><td>1,576,000円(減価償却費324,000円)</td><td>必要</td><td>160,909円</td><td>157,600円</td></tr>
+    <tr><td>会社員・1年目で赤字。収入108万円、経費152.9万円(減価償却費34.5万円、利子30万円のうち土地分12万円)、税率10%</td><td>−449,000円(通算できるのは329,000円)</td><td>すると戻る可能性</td><td>約33,590円が戻る目安</td><td>約32,900円下がる目安</td></tr>
+    <tr><td>会社員。収入60万円、経費75万円(利子40万円のうち土地分18万円)</td><td>−150,000円(通算できる赤字なし)</td><td>不要</td><td>—</td><td>—</td></tr>
+  </table>
+  <p class="hint">所得税の目安 = 不動産所得 × 税率 × 1.021(復興特別所得税を含む)、住民税の目安 = 不動産所得 × 10%。赤字のときは、通算できる赤字 × 税率 で「戻る・下がる可能性のある額」を出しています。いずれも不動産所得の分だけの概算です。</p>
+
+  <h2>赤字のとき</h2>
+  <p>不動産所得の赤字は、給与所得などと<strong>損益通算</strong>できます。会社員なら確定申告をすると、給与から源泉徴収された所得税の一部が戻り、翌年度の住民税も下がる可能性があります。</p>
+  <p>ただし、必要経費に入れた<strong>土地を取得するための借入金の利子</strong>に当たる部分は、損益通算できません。赤字が土地の利子より大きければ差額だけを通算でき、赤字が土地の利子以下なら通算できる赤字はありません(例: 赤字100、土地の利子90 → 通算できるのは10)。別荘など主に趣味・保養のための不動産の貸付けの赤字も通算できません(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1391.htm">国税庁 No.1391</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm">No.2250</a>)。</p>
+
+  <h2>このツールで判定しないこと</h2>
+  <p>次のような条件は、このツールでは判定していません。該当する場合は、税務署・税理士にご確認ください。</p>
+  <ul>
+    <li>事業的規模(5棟10室)に当たるかどうかの細かい判定(駐車場・土地の貸付けを含む場合など)</li>
+    <li>工事が修繕費か資本的支出か、自宅と兼用している部分の按分</li>
+    <li>土地と建物を一緒に買った場合の取得価額の分け方、借入金を土地分と建物分に分ける方法</li>
+    <li>相続・贈与で取得した物件、平成19年3月31日以前に取得した建物(旧定額法)、建物附属設備・設備・家具の償却</li>
+    <li>消費税(課税事業者の場合の税込・税抜経理)、借地権の設定にともなう権利金</li>
+    <li>他に事業所得がある場合の青色申告特別控除の配分、純損失の繰越し</li>
+  </ul>
+
+  <h2>よくある質問</h2>
+  <h3>会社員で家賃収入があります。確定申告は必要?</h3>
+  <p>給与を1か所から受けて年末調整をしている会社員なら、不動産所得(収入−経費)など給与以外の所得の合計が<strong>20万円以下なら所得税の確定申告は不要</strong>です(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">国税庁 No.1900</a>)。ただし、住民税にはこのルールがないため、お住まいの市区町村に住民税の申告が必要です。医療費控除などで確定申告をするときは、20万円以下の不動産所得も含めて申告します(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900_qa.htm">No.1900 Q&amp;A</a>)。副業全般の判定は <a href="/fukugyo-kakutei-shinkoku/">副業の確定申告 要否診断</a> も使えます。</p>
+  <h3>「20万円」は家賃収入の額?</h3>
+  <p>収入ではなく、収入から必要経費(減価償却費を含む)を引いた<strong>所得</strong>の額です。家賃収入が100万円あっても、経費を引いた所得が20万円以下なら所得税の確定申告は不要です。なお、青色申告特別控除は<strong>期限内に確定申告をした場合に受けられる控除</strong>なので、この判定には控除前の所得を使います(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm">国税庁 No.2072</a>)。</p>
+  <h3>マンション1室でも青色申告で65万円の控除を受けられる?</h3>
+  <p>事業的規模(おおむね5棟10室以上)ではない不動産の貸付けは、ほかに事業所得がない限り、55万円・65万円の青色申告特別控除は受けられず、最大10万円です(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1373.htm">国税庁 No.1373</a>)。控除額は控除前の不動産所得が限度で、赤字なら0円です。</p>
+  <h3>令和8年分の青色申告特別控除は変わった?</h3>
+  <p>令和8年分(2027年2〜3月に申告)は、これまでどおり65万円・55万円・10万円です。国税庁は、<strong>令和9年分の確定申告から</strong>青色申告特別控除の適用要件と控除額が変わると案内しています(<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm">国税庁 No.2072</a>)。令和9年分以後は、国税庁の最新の案内を確認してください。</p>
+  <h3>ローンの返済額は経費になる?</h3>
+  <p>経費になるのは利子の部分だけで、元本の返済は経費になりません。建物の購入代金は、減価償却費として耐用年数にわたって少しずつ経費にします。</p>
+</main>
+<footer>
+  <a href="/about">運営者情報</a> ・ <a href="/privacy">プライバシーポリシー</a>
+</footer>
+<script src="/assets/fukugyo.js"></script>
+<script src="/assets/fudosan.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var yen = function (n) { return n.toLocaleString("ja-JP") + "円"; };
+  var SOURCES = {
+    NTA1370: ["国税庁 No.1370", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm"],
+    NTA1373: ["No.1373 事業的規模", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1373.htm"],
+    NTA1391: ["No.1391 不動産所得の赤字", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1391.htm"],
+    NTA2250: ["No.2250 損益通算", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm"],
+    NTA2072: ["No.2072 青色申告特別控除", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm"],
+    NTA2100: ["No.2100 減価償却", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"],
+    NTA2106: ["No.2106 定額法", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm"],
+    NTA2108: ["No.2108 簡便法", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm"],
+    AOFUDO: ["青色申告決算書(不動産所得用)の書き方", "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/039.pdf"],
+    KEISAN: ["作成コーナー 端数処理", "https://www.keisan.nta.go.jp/r5yokuaru/aoiroshinkoku/hitsuyokeihi/genkashokyakuhi/hasushori.html"],
+    NTA1900: ["No.1900", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"],
+    NTA2260: ["No.2260 所得税の税率", "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"]
+  };
+  var TAX = { required: "必要です", not_required: "不要です", include: "不要ですが、確定申告をするなら不動産所得も含めます", refund_possible: "不要ですが、すると税金が戻る可能性があります", check: "この条件は税務署・税理士にご確認ください" };
+  var RESIDENT = { covered: "確定申告をすれば不要です", covered_if_filed: "確定申告をすれば不要です", required: "必要です(20万円以下でも)", not_required: "不要です", check: "市区町村・税務署にご確認ください" };
+  var AMOUNTS = ["revenue", "taxes", "insurance", "management", "repair", "interest", "landInterest", "other", "depreciation", "cost", "otherIncome"];
+  var FIELDS = AMOUNTS.concat(["depMode", "structure", "used", "elapsedYears", "elapsedMonths", "acqYear", "acqMonth", "filing", "scale", "employee", "wantsFiling", "rate"]);
+
+  function fill(sel, from, to, label, selected) {
+    for (var i = from; from <= to ? i <= to : i >= to; i += from <= to ? 1 : -1) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = label(i);
+      if (i === selected) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+  fill($("elapsedYears"), 0, 60, function (i) { return i + "年"; }, 10);
+  fill($("elapsedMonths"), 0, 11, function (i) { return i + "か月"; }, 0);
+  fill($("acqYear"), 2026, 2007, function (i) { return i + "年" + (i >= 2019 ? "(令和" + (i === 2019 ? "元" : i - 2018) + "年)" : "(平成" + (i - 1988) + "年)"); }, 2020);
+  var old = document.createElement("option");
+  old.value = "2006";
+  old.textContent = "それより前";
+  $("acqYear").appendChild(old);
+  fill($("acqMonth"), 1, 12, function (i) { return i + "月"; }, 1);
+
+  // 空欄は ""、数字以外が含まれていれば NaN、それ以外は整数
+  function parseAmount(raw) {
+    var s = raw.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+               .replace(/[,，、\s円]/g, "");
+    if (s === "") return "";
+    if (!/^\d+$/.test(s) || s.length > 12) return NaN;
+    return Number(s);
+  }
+  function el(tag, text, className) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (className) e.className = className;
+    return e;
+  }
+  function row(table, label, value) {
+    var tr = el("tr");
+    tr.appendChild(el("th", label));
+    tr.appendChild(el("td", value));
+    table.appendChild(tr);
+  }
+  function range(values, fmt) {
+    return values.length === 1 ? fmt(values[0]) : fmt(values[0]) + " 〜 " + fmt(values[values.length - 1]);
+  }
+  function signedYen(n) { return n < 0 ? "−" + yen(-n) : yen(n); }
+
+  function render() {
+    var depMode = $("depMode").value;
+    var used = $("used").value === "1";
+    var filing = $("filing").value;
+    $("manual-wrap").hidden = depMode !== "manual";
+    $("building-wrap").hidden = depMode !== "building";
+    $("elapsed-wrap").hidden = !used;
+    $("scale-wrap").hidden = !(filing === "blue65" || filing === "blue55");
+
+    var v = {};
+    var bad = false;
+    AMOUNTS.forEach(function (id) {
+      v[id] = parseAmount($(id).value);
+      if (typeof v[id] === "number" && isNaN(v[id])) bad = true;
+    });
+    $("error").hidden = !bad;
+    if (bad) {
+      $("error").textContent = "金額は0以上の整数で入力してください。";
+      $("result").hidden = true;
+      return;
+    }
+    if (v.revenue === "") { $("result").hidden = true; return; }
+
+    var r = Fudosan.calc({
+      revenue: v.revenue, taxes: v.taxes, insurance: v.insurance, management: v.management, repair: v.repair,
+      interest: v.interest, landInterest: v.landInterest, other: v.other,
+      depMode: depMode, depreciation: v.depreciation,
+      building: {
+        structure: $("structure").value, used: used,
+        elapsedYears: Number($("elapsedYears").value), elapsedMonths: Number($("elapsedMonths").value),
+        cost: v.cost, acqYear: Number($("acqYear").value), acqMonth: Number($("acqMonth").value)
+      },
+      filing: filing, scale: $("scale").value,
+      employee: $("employee").value === "1",
+      otherIncome: v.otherIncome,
+      wantsFiling: $("wantsFiling").checked,
+      ratePct: $("rate").value ? Number($("rate").value) : null
+    });
+
+    $("v-income").textContent = signedYen(r.income);
+    var b = $("breakdown");
+    b.textContent = "";
+    row(b, "総収入金額", yen(r.revenue));
+    if (r.dep) {
+      var d = r.dep;
+      var depLabel = d.status === "ok"
+        ? yen(d.amount) + "(耐用年数" + d.life + "年・償却率0." + ("00" + d.rate).slice(-3) + "・" + d.months + "か月)"
+        : d.status === "need_input" ? "建物の取得価額を入力すると計算します" : yen(0);
+      row(b, "うち減価償却費", depLabel);
+    } else if (r.depreciation > 0) {
+      row(b, "うち減価償却費", yen(r.depreciation));
+    }
+    row(b, "必要経費の合計", yen(r.expenses));
+    if (r.blue.max > 0) row(b, "青色申告特別控除(最大" + yen(r.blue.max) + ")", yen(r.blue.amount));
+    row(b, "不動産所得", signedYen(r.income));
+    if (r.income < 0) row(b, "うち損益通算できる赤字", yen(r.offsetable));
+
+    $("v-tax").textContent = TAX[r.incomeTax];
+    $("v-resident").textContent = RESIDENT[r.residentTax];
+
+    var t = $("estimate");
+    t.textContent = "";
+    if (r.estimate) {
+      var e = r.estimate;
+      var rateLabel = "(税率 " + range(e.rates, function (p) { return p + "%"; }) + ")";
+      if (e.kind === "tax") {
+        row(t, "所得税の目安" + rateLabel, range(e.incomeTax, yen));
+        row(t, "住民税の目安(10%)", yen(e.residentTax));
+      } else {
+        row(t, "所得税が戻る可能性のある額" + rateLabel, "約" + range(e.incomeTax, yen));
+        row(t, "住民税が下がる可能性のある額(10%)", "約" + yen(e.residentTax));
+      }
+    }
+
+    var ul = $("notes");
+    ul.textContent = "";
+    r.notes.forEach(function (n) { ul.appendChild(el("li", n)); });
+
+    var src = $("sources");
+    src.textContent = "";
+    r.sources.forEach(function (key, i) {
+      if (i > 0) src.appendChild(document.createTextNode("、"));
+      var s = SOURCES[key];
+      var a = el("a", s[0]);
+      a.href = s[1];
+      src.appendChild(a);
+    });
+    $("result").hidden = false;
+  }
+
+  FIELDS.forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
